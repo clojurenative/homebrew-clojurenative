@@ -1,5 +1,5 @@
 class ClojurenativeGit < Formula
-  desc "The native Clojure dialect hosted on LLVM with seamless C++ interop."
+  desc "Native Clojure dialect hosted on LLVM with seamless C++ interop"
   homepage "https://jank-lang.org"
   url "https://github.com/clojurenative/clojurenative.git", branch: "main"
   version "0.1"
@@ -17,18 +17,18 @@ class ClojurenativeGit < Formula
   skip_clean "bin/jank"
 
   def install
-    ENV.prepend_path "PATH", Formula["llvm@21"].opt_bin
+    ENV.prepend_path "PATH", formula_opt_bin("llvm@21")
 
-    ENV.append "LDFLAGS", "-Wl,-rpath,#{Formula["llvm@21"].opt_lib}"
+    ENV.append "LDFLAGS", "-Wl,-rpath,#{formula_opt_lib("llvm@21")}"
 
-    ENV.append "CPPFLAGS", "-L#{Formula["llvm@21"].opt_include}"
+    ENV.append "CPPFLAGS", "-L#{formula_opt_include("llvm@21")}"
     ENV.append "CPPFLAGS", "-fno-sized-deallocation"
 
     if OS.mac?
       ENV["SDKROOT"] = MacOS.sdk_path
     else
-      ENV["CC"] = Formula["llvm@21"].opt_bin/"clang"
-      ENV["CXX"] = Formula["llvm@21"].opt_bin/"clang++"
+      ENV["CC"] = formula_opt_bin("llvm@21")/"clang"
+      ENV["CXX"] = formula_opt_bin("llvm@21")/"clang++"
     end
 
     cd "compiler+runtime"
@@ -44,7 +44,7 @@ class ClojurenativeGit < Formula
   test do
     cljn = bin/"jank"
 
-    assert_predicate cljn, :exist?, "jank must exist"
+    assert_path_exists cljn
     assert_predicate cljn, :executable?, "jank must be executable"
 
     health_check = pipe_output("#{cljn} check-health")

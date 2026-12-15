@@ -1,5 +1,5 @@
 class Clojurenative < Formula
-  desc "The native Clojure dialect hosted on LLVM with seamless C++ interop."
+  desc "Native Clojure dialect hosted on LLVM with seamless C++ interop"
   homepage "https://jank-lang.org"
   url "https://cache.jank-lang.org/jank_0.1-1_aarch64.tar.gz"
   version "0.1"
@@ -20,7 +20,7 @@ class Clojurenative < Formula
   test do
     cljn = bin/"jank"
 
-    assert_predicate cljn, :exist?, "jank must exist"
+    assert_path_exists cljn
     assert_predicate cljn, :executable?, "jank must be executable"
 
     health_check = pipe_output("#{cljn} check-health")
